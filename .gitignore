@@ -3,4 +3,15 @@ __pycache__/
 venv/
 .env
 *.log
+
+# Generated documents (test files and outputs)
+# Tous les fichiers générés sont dans ce répertoire
 generated_documents/
+
+# Patterns spécifiques pour fichiers de test (au cas où ils seraient ailleurs)
+test_*.docx
+test_*.xlsx
+test_*.pdf
+courrier_*.docx
+*_test_*.docx
+*_test_*.xlsx
