@@ -1,0 +1,35 @@
+{
+  "format": "docx",
+  "content": {
+    "title": "{{title}}",
+    "author": "{{author}}",
+    "sections": [
+      {
+        "title": "Executive Summary",
+        "level": 1,
+        "content": "{{summary}}"
+      },
+      {
+        "title": "Key Metrics",
+        "level": 1,
+        "table": {
+          "headers": ["Metric", "Value", "Change"],
+          "rows": [
+            ["Revenue", "{{revenue}}", "{{revenue_change}}"],
+            ["Customers", "{{customers}}", "{{customers_change}}"],
+            ["Growth", "{{growth}}", "{{growth_change}}"]
+          ]
+        }
+      },
+      {
+        "title": "Conclusion",
+        "level": 1,
+        "content": "{{conclusion}}"
+      }
+    ],
+    "style": {
+      "theme": "professional"
+    }
+  }
+}
+

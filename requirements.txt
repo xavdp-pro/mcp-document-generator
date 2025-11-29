@@ -1,0 +1,24 @@
+# MCP Document Generator Requirements
+
+# MCP Protocol
+mcp>=1.0.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# DOCX generation
+python-docx>=1.1.0
+
+# XLSX generation
+openpyxl>=3.1.0
+
+# ODT/ODS generation
+odfpy>=1.4.1
+
+# PDF generation
+reportlab>=4.0.0
+weasyprint>=60.0
+
+# Image processing (optional, for image manipulation)
+Pillow>=10.0.0
+
