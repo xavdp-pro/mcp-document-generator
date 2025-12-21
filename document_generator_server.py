@@ -78,6 +78,18 @@ def _parse_document_content(data: Dict[str, Any]) -> DocumentContent:
                 caption=img_data.get("caption")
             )
         
+        # Parse chart
+        if "chart" in section_data:
+            chart_data = section_data["chart"]
+            from plugins.base import Chart
+            section.chart = Chart(
+                chart_type=chart_data.get("chart_type", "bar"),
+                data=chart_data.get("data", []),
+                title=chart_data.get("title"),
+                x_axis=chart_data.get("x_axis"),
+                y_axis=chart_data.get("y_axis")
+            )
+        
         sections.append(section)
     
     # Parse style config
@@ -182,6 +194,26 @@ async def list_tools() -> list[Tool]:
                                         "alt_text": {"type": "string"},
                                         "caption": {"type": "string"}
                                     }
+                                },
+                                "chart": {
+                                    "type": "object",
+                                    "description": "Chart data for XLSX documents (bar, line, pie)",
+                                    "properties": {
+                                        "chart_type": {
+                                            "type": "string",
+                                            "enum": ["bar", "line", "pie"],
+                                            "description": "Type of chart"
+                                        },
+                                        "title": {"type": "string", "description": "Chart title"},
+                                        "x_axis": {"type": "string", "description": "X-axis label"},
+                                        "y_axis": {"type": "string", "description": "Y-axis label"},
+                                        "data": {
+                                            "type": "array",
+                                            "description": "Chart data (first row = headers, rest = values)",
+                                            "items": {"type": "array"}
+                                        }
+                                    },
+                                    "required": ["chart_type", "data"]
                                 },
                                 "page_break": {"type": "boolean", "default": False}
                             }

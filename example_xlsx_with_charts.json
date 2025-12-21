@@ -1,0 +1,92 @@
+{
+  "format": "xlsx",
+  "filename": "rapport_ventes_avec_graphiques",
+  "title": "Rapport de Ventes Mensuel",
+  "author": "Xavier de Poorter",
+  "sections": [
+    {
+      "title": "Ventes Mensuelles",
+      "level": 1,
+      "table": {
+        "headers": ["Mois", "Ventes (€)", "Clients", "CA/Client"],
+        "rows": [
+          ["Janvier", 10000, 100, 100],
+          ["Février", 12000, 120, 100],
+          ["Mars", 15000, 150, 100],
+          ["Avril", 18000, 180, 100],
+          ["Mai", 20000, 200, 100],
+          ["Juin", 22000, 220, 100]
+        ]
+      },
+      "chart": {
+        "chart_type": "bar",
+        "title": "Évolution des Ventes Mensuelles",
+        "x_axis": "Mois",
+        "y_axis": "Ventes (€)",
+        "data": [
+          ["Mois", "Ventes (€)"],
+          ["Janvier", 10000],
+          ["Février", 12000],
+          ["Mars", 15000],
+          ["Avril", 18000],
+          ["Mai", 20000],
+          ["Juin", 22000]
+        ]
+      }
+    },
+    {
+      "title": "Répartition par Client",
+      "level": 1,
+      "table": {
+        "headers": ["Mois", "Nombre de Clients"],
+        "rows": [
+          ["Janvier", 100],
+          ["Février", 120],
+          ["Mars", 150],
+          ["Avril", 180],
+          ["Mai", 200],
+          ["Juin", 220]
+        ]
+      },
+      "chart": {
+        "chart_type": "line",
+        "title": "Évolution du Nombre de Clients",
+        "x_axis": "Mois",
+        "y_axis": "Nombre de Clients",
+        "data": [
+          ["Mois", "Clients"],
+          ["Janvier", 100],
+          ["Février", 120],
+          ["Mars", 150],
+          ["Avril", 180],
+          ["Mai", 200],
+          ["Juin", 220]
+        ]
+      }
+    },
+    {
+      "title": "Répartition par Trimestre",
+      "level": 1,
+      "table": {
+        "headers": ["Trimestre", "CA Total (€)"],
+        "rows": [
+          ["Q1", 37000],
+          ["Q2", 60000]
+        ]
+      },
+      "chart": {
+        "chart_type": "pie",
+        "title": "Répartition du CA par Trimestre",
+        "data": [
+          ["Trimestre", "CA (€)"],
+          ["Q1", 37000],
+          ["Q2", 60000]
+        ]
+      }
+    }
+  ],
+  "style": {
+    "theme": "professional"
+  }
+}
+

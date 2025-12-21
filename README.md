@@ -168,6 +168,8 @@ python document_generator_server.py
 
 ### Générer un document XLSX
 
+#### XLSX avec tableaux uniquement
+
 ```json
 {
   "format": "xlsx",
@@ -188,6 +190,62 @@ python document_generator_server.py
 }
 ```
 
+#### XLSX avec graphiques (bar, line, pie)
+
+```json
+{
+  "format": "xlsx",
+  "filename": "rapport_ventes_avec_graphiques",
+  "title": "Rapport de Ventes Mensuel",
+  "author": "Xavier de Poorter",
+  "sections": [
+    {
+      "title": "Ventes Mensuelles",
+      "table": {
+        "headers": ["Mois", "Ventes (€)", "Clients"],
+        "rows": [
+          ["Janvier", 10000, 100],
+          ["Février", 12000, 120],
+          ["Mars", 15000, 150]
+        ]
+      },
+      "chart": {
+        "chart_type": "bar",
+        "title": "Évolution des Ventes Mensuelles",
+        "x_axis": "Mois",
+        "y_axis": "Ventes (€)",
+        "data": [
+          ["Mois", "Ventes (€)"],
+          ["Janvier", 10000],
+          ["Février", 12000],
+          ["Mars", 15000]
+        ]
+      }
+    },
+    {
+      "title": "Répartition par Trimestre",
+      "chart": {
+        "chart_type": "pie",
+        "title": "CA par Trimestre",
+        "data": [
+          ["Trimestre", "CA"],
+          ["Q1", 37000],
+          ["Q2", 60000]
+        ]
+      }
+    }
+  ],
+  "style": {
+    "theme": "professional"
+  }
+}
+```
+
+**Types de graphiques disponibles :**
+- `bar` : Graphique en barres (BarChart)
+- `line` : Graphique linéaire (LineChart)  
+- `pie` : Graphique circulaire (PieChart)
+
 ## 🔌 Ajouter un Nouveau Format (pour Agents IA)
 
 Pour ajouter un nouveau format, créez un plugin :
@@ -201,8 +259,21 @@ Voir `PLUGIN_DEVELOPMENT_GUIDE.md` pour le guide complet.
 
 ## 📚 Documentation
 
+- **📖 Documentation complète** : `DOCUMENTATION_COMPLETE.md` (tous les formats, exemples, tests)
 - **Guide de développement de plugins** : `PLUGIN_DEVELOPMENT_GUIDE.md`
+- **Workflow d'utilisation** : `EXPLICATION_WORKFLOW.md` (comment l'agent IA utilise le serveur MCP)
+- **Exemple XLSX avec graphiques** : `example_xlsx_with_charts.json`
 - **Architecture** : Voir le plan dans `.plan.md`
+
+### Tests disponibles
+
+```bash
+# Test de génération pour tous les formats supportés
+python3 test_all_formats.py
+
+# Test des capacités du serveur MCP
+python3 test_capabilities.py
+```
 
 ## 🔧 Configuration Avancée
 
@@ -224,7 +295,13 @@ Tous les plugins utilisent la même structure `DocumentContent` :
   - `title` : Titre de section
   - `level` : Niveau de titre (1-6)
   - `content` : Contenu texte
-  - `table` : Données de tableau
+  - `table` : Données de tableau (headers, rows)
+  - `chart` : Graphique (pour XLSX uniquement)
+    - `chart_type` : Type de graphique (`bar`, `line`, `pie`)
+    - `title` : Titre du graphique
+    - `x_axis` : Label de l'axe X (optionnel)
+    - `y_axis` : Label de l'axe Y (optionnel)
+    - `data` : Données du graphique (première ligne = headers, suivantes = valeurs)
   - `image` : Image
   - `page_break` : Saut de page
 
